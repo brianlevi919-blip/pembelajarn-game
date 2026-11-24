@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ff">
+  <title>PintarYuk! — Main sambil belajar</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #263354;
+      --muted: #7883a2;
+      --purple: #7064df;
+      --purple-dark: #5549c5;
+      --lavender: #eeecff;
+      --yellow: #ffd86a;
+      --green: #2ba77c;
+      --red: #df896c;
+      --line: #e9eaf4;
+      --paper: #fff;
+      --shadow: 0 16px 42px rgba(58, 64, 112, .09);
+      font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(255, 216, 106, .20), transparent 25%),
+        radial-gradient(ellipse at 90% 80%, rgba(151, 221, 207, .2), transparent 27%),
+        #f6f7ff;
+    }
+    button { font: inherit; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #ffbd52; outline-offset: 3px; }
+    .app-shell { width: min(1120px, calc(100% - 44px)); margin: 0 auto; padding: 22px 0 40px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 900; letter-spacing: -.5px; }
+    .brand-mark {
+      display: grid; width: 43px; height: 43px; place-items: center; border-radius: 15px;
+      background: var(--yellow); box-shadow: 0 5px 0 #f3c24a; font-size: 24px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .teacher-button {
+      display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 15px; background: var(--paper); color: var(--ink);
+      padding: 0 14px; cursor: pointer; font-weight: 800; box-shadow: 0 3px 8px rgba(48, 54, 100, .04);
+    }
+    .icon-button { min-width: 46px; padding: 0 12px; font-size: 19px; }
+    .teacher-button { color: #5549c5; }
+    .icon-button:hover, .teacher-button:hover { transform: translateY(-1px); border-color: #cbc8f4; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 24px;
+      margin-top: 25px; padding: 28px 36px; overflow: hidden; position: relative;
+      min-height: 220px; border: 1px solid #f2e7c7; border-radius: 28px;
+      background: linear-gradient(110deg, #fff4cc 0%, #fff8df 58%, #f5f2ff 100%);
+    }
+    .hero::after { content: "✦"; position: absolute; top: 16px; right: 43%; color: #f0bf3e; font-size: 25px; opacity: .8; }
+    .eyebrow { margin: 0 0 9px; color: #8873c6; font-size: 12px; font-weight: 900; letter-spacing: 1.7px; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(29px, 4vw, 43px); letter-spacing: -1.6px; line-height: 1.12; }
+    .hero-copy { max-width: 500px; margin: 12px 0 0; color: #6f7691; font-size: 16px; line-height: 1.55; }
+    .hero-art { display: flex; align-items: center; justify-content: center; min-height: 150px; }
+    .art-circle {
+      display: grid; width: 154px; height: 154px; place-items: center; border: 9px solid rgba(255,255,255,.85);
+      border-radius: 50%; background: #e4ddff; box-shadow: 0 12px 0 rgba(112, 100, 223, .11); font-size: 78px;
+      transform: rotate(4deg);
+    }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 27px 2px 13px; }
+    h2 { margin: 0; font-size: 20px; letter-spacing: -.4px; }
+    .section-hint { margin: 0; color: var(--muted); font-size: 13px; }
+    .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .game-card {
+      min-height: 184px; padding: 19px; text-align: left; cursor: pointer; color: var(--ink);
+      border: 2px solid transparent; border-radius: 22px; background: var(--paper); box-shadow: var(--shadow);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .game-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(58, 64, 112, .13); }
+    .game-card.selected { border-color: var(--purple); }
+    .game-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .game-icon { display: grid; width: 55px; height: 55px; place-items: center; border-radius: 18px; font-size: 29px; }
+    .game-tag { padding: 7px 10px; border-radius: 20px; background: #f5f4ff; color: #7669cb; font-size: 11px; font-weight: 900; }
+    .game-card h3 { margin: 14px 0 5px; font-size: 17px; }
+    .game-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .start-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 22px; }
+    .teacher-note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .primary-button {
+      display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 24px; border: 0; border-radius: 16px; background: var(--purple); color: #fff;
+      box-shadow: 0 5px 0 var(--purple-dark); cursor: pointer; font-size: 16px; font-weight: 900;
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .primary-button:hover { background: #6256d2; transform: translateY(-2px); box-shadow: 0 7px 0 var(--purple-dark); }
+    .primary-button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--purple-dark); }
+    .main-view { display: none; }
+    .main-view.active { display: block; }
+    .home-view.hidden { display: none; }
+    .game-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 2px 13px; }
+    .back-button { border: 0; padding: 8px 0; background: transparent; color: #7064c7; cursor: pointer; font-weight: 900; }
+    .round-label { color: var(--muted); font-size: 13px; font-weight: 800; }
+    .score-pill { padding: 9px 13px; border: 1px solid #f5e6b8; border-radius: 20px; background: #fff8df; color: #84621b; font-size: 13px; font-weight: 900; }
+    .progress-track { height: 10px; margin: 0 1px 18px; overflow: hidden; border-radius: 20px; background: #e7e8f3; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8075ea, #b4aaf7); transition: width .35s ease; }
+    .play-card { min-height: 430px; padding: clamp(22px, 5vw, 38px); border: 1px solid #ececf4; border-radius: 27px; background: var(--paper); box-shadow: var(--shadow); }
+    .prompt { margin: 0; text-align: center; font-size: clamp(20px, 3vw, 27px); letter-spacing: -.5px; }
+    .prompt-sub { margin: 7px 0 0; color: var(--muted); text-align: center; font-size: 14px; }
+    .visual-stage {
+      display: flex; min-height: 178px; align-items: center; justify-content: center; gap: 10px;
+      margin: 19px auto 21px; padding: 12px; border-radius: 21px; background: #f7f6ff;
+    }
+    .picture-emoji { font-size: clamp(70px, 12vw, 104px); line-height: 1; filter: drop-shadow(0 5px 0 rgba(80, 68, 160, .08)); }
+    .picture-word { margin-top: 10px; color: #8d83c9; font-size: 13px; font-weight: 900; text-align: center; }
+    .count-objects { display: flex; max-width: 610px; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; }
+    .count-icon { display: grid; width: 41px; height: 41px; place-items: center; border-radius: 12px; background: white; box-shadow: 0 2px 7px #dfe0ee; font-size: 24px; }
+    .math-symbol { margin: 0 7px; color: #857ad4; font-size: 29px; font-weight: 900; }
+    .answer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; max-width: 760px; margin: 0 auto; }
+    .answer-button {
+      min-height: 68px; padding: 10px 12px; border: 2px solid #e8e7f2; border-radius: 18px;
+      background: #fff; color: var(--ink); cursor: pointer; font-size: 22px; font-weight: 900;
+      transition: transform .14s, border-color .14s, background .14s;
+    }
+    .answer-button:hover:not(:disabled) { transform: translateY(-2px); border-color: #a7a0ed; background: #f9f8ff; }
+    .answer-button:disabled { cursor: default; }
+    .answer-button.correct { border-color: #73cfad; background: #eafff5; color: #238a66; }
+    .answer-button.wrong { border-color: #f0c4b5; background: #fff7f2; color: #a86e59; animation: nudge .25s ease; }
+    .feedback { min-height: 28px; margin: 14px 0 0; color: var(--green); text-align: center; font-size: 16px; font-weight: 900; }
+    .feedback.try-again { color: #9a765d; font-size: 15px; }
+    .end-card { display: none; padding: 24px 0 4px; text-align: center; }
+    .end-card.visible { display: block; }
+    .end-icon { margin: 0 auto 15px; font-size: 70px; animation: bounce .7s ease infinite alternate; }
+    .end-card h2 { font-size: 30px; }
+    .end-card p { margin: 10px 0 22px; color: var(--muted); }
+    .play-content.hidden { display: none; }
+    .footer-note { margin: 26px 0 0; color: #99a0b6; text-align: center; font-size: 12px; }
+    .modal-backdrop { display: none; position: fixed; z-index: 4; inset: 0; align-items: center; justify-content: center; padding: 18px; background: rgba(36, 42, 75, .35); backdrop-filter: blur(4px); }
+    .modal-backdrop.open { display: flex; }
+    .settings-panel { width: min(460px, 100%); padding: 25px; border-radius: 25px; background: white; box-shadow: 0 25px 80px rgba(26, 30, 60, .22); }
+    .modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+    .modal-heading h2 { margin: 0; font-size: 22px; }
+    .modal-heading p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .close-button { width: 38px; height: 38px; border: 0; border-radius: 12px; background: #f3f2fb; color: #666b86; cursor: pointer; font-size: 22px; }
+    .field { margin-top: 16px; }
+    .field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 900; }
+    .field select {
+      width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid #dedfed; border-radius: 13px;
+      background: #fff; color: var(--ink); font-size: 14px;
+    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .toggle-copy strong { display: block; font-size: 14px; }
+    .toggle-copy span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .switch { position: relative; width: 52px; height: 30px; flex: 0 0 auto; }
+    .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .switch-track { position: absolute; inset: 0; border-radius: 20px; background: #d7d9e7; cursor: pointer; transition: background .2s; }
+    .switch-track::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: white; box-shadow: 0 1px 4px #999; transition: transform .2s; }
+    .switch input:checked + .switch-track { background: #786ce0; }
+    .switch input:checked + .switch-track::after { transform: translateX(22px); }
+    .switch input:focus-visible + .switch-track { outline: 3px solid #ffbd52; outline-offset: 3px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 23px; }
+    .modal-actions .primary-button { flex: 1; min-height: 49px; font-size: 14px; }
+    .reset-button { min-height: 49px; padding: 0 15px; border: 1px solid #ead8d1; border-radius: 14px; background: white; color: #986a59; cursor: pointer; font-size: 13px; font-weight: 900; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes nudge { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    @keyframes bounce { to { transform: translateY(-7px) rotate(5deg); } }
+    @media (max-width: 700px) {
+      .app-shell { width: min(100% - 28px, 540px); padding-top: 14px; }
+      .hero { grid-template-columns: 1fr auto; gap: 9px; padding: 24px 20px; min-height: 190px; }
+      .hero-art { min-height: auto; }
+      .art-circle { width: 103px; height: 103px; border-width: 6px; font-size: 53px; }
+      .hero-copy { font-size: 14px; }
+      .game-grid { grid-template-columns: 1fr; gap: 10px; }
+      .game-card { display: grid; grid-template-columns: 58px 1fr; min-height: 112px; align-items: center; gap: 0 14px; padding: 15px; }
+      .game-card-top { display: contents; }
+      .game-icon { grid-row: span 2; }
+      .game-tag { position: absolute; right: 30px; margin-top: 0; }
+      .game-card { position: relative; }
+      .game-card h3 { margin: 0 0 4px; padding-right: 58px; }
+      .game-card p { grid-column: 2; padding-right: 5px; }
+      .section-heading { align-items: flex-start; flex-direction: column; margin-top: 22px; }
+      .start-row { align-items: stretch; flex-direction: column-reverse; }
+      .start-row .primary-button { width: 100%; }
+      .teacher-note { text-align: center; }
+      .play-card { min-height: 400px; padding: 23px 15px; }
+      .visual-stage { min-height: 154px; }
+      .count-icon { width: 32px; height: 32px; border-radius: 9px; font-size: 19px; }
+      .count-objects { gap: 5px; }
+      .answer-grid { gap: 8px; }
+      .answer-button { min-height: 62px; padding: 8px 5px; font-size: 19px; }
+      .topbar { gap: 8px; }
+      .brand { font-size: 18px; }
+      .teacher-button { min-height: 42px; padding: 0 10px; font-size: 12px; }
+      .icon-button { min-width: 42px; min-height: 42px; }
+    }
+    @media (max-width: 390px) {
+      .app-shell { width: calc(100% - 22px); }
+      .brand { gap: 7px; font-size: 16px; }
+      .brand-mark { width: 37px; height: 37px; font-size: 21px; }
+      .teacher-button { gap: 4px; font-size: 11px; }
+      .hero { padding: 21px 15px; }
+      .art-circle { width: 83px; height: 83px; font-size: 43px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>PintarYuk!</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundButton" type="button" aria-label="Matikan suara" title="Suara">🔊</button>
+        <button class="icon-button" id="fullscreenButton" type="button" aria-label="Layar penuh" title="Layar penuh">⛶</button>
+        <button class="teacher-button" id="settingsButton" type="button"><span aria-hidden="true">⚙</span> <span>Guru</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="home-view" id="homeView">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Belajar jadi seru!</p>
+            <h1>Siap jadi<br>anak pintar?</h1>
+            <p class="hero-copy">Pilih permainan, lalu kita belajar bersama. Yuk, kumpulkan bintang!</p>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="art-circle">🦉</div></div>
+        </div>
+        <div class="section-heading">
+          <h2>Mau bermain apa hari ini?</h2>
+          <p class="section-hint">Pilih satu permainan untuk mulai</p>
+        </div>
+        <div class="game-grid" role="group" aria-label="Pilih permainan">
+          <button class="game-card selected" type="button" data-game="letters" aria-pressed="true">
+            <div class="game-card-top"><span class="game-icon" style="background:#fff0d6" aria-hidden="true">🍉</span><span class="game-tag">Bahasa</span></div>
+            <h3>Huruf &amp; Kata</h3><p>Kenali huruf awal dari nama benda.</p>
+          </button>
+          <button class="game-card" type="button" data-game="math" aria-pressed="false">
+            <div class="game-card-top"><span class="game-icon" style="background:#e5f8ee" aria-hidden="true">🍎</span><span class="game-tag">Matematika</span></div>
+            <h3>Ayo Berhitung</h3><p>Tambah dan kurangi dengan bantuan benda.</p>
+          </button>
+          <button class="game-card" type="button" data-game="shapes" aria-pressed="false">
+            <div class="game-card-top"><span class="game-icon" style="background:#e9e7ff" aria-hidden="true">🔷</span><span class="game-tag">Bentuk &amp; Pola</span></div>
+            <h3>Bentuk &amp; Pola</h3><p>Temukan bentuk, warna, dan pola berikutnya.</p>
+          </button>
+        </div>
+        <div class="start-row">
+          <span class="teacher-note" id="sessionNote">5 soal · Mudah · Siap dimainkan di kelas</span>
+          <button class="primary-button" id="startButton" type="button">Ayo mulai! <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="main-view" id="gameView" aria-live="polite">
+        <div class="game-topline">
+          <button class="back-button" id="homeButton" type="button">← Pilih permainan</button>
+          <span class="round-label" id="roundLabel">Soal 1 dari 5</span>
+          <span class="score-pill" id="scoreLabel">⭐ 0 bintang</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Kemajuan permainan" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="play-card">
+          <div class="play-content" id="playContent">
+            <h2 class="prompt" id="questionPrompt">Benda ini diawali huruf apa?</h2>
+            <p class="prompt-sub" id="questionSub">Pilih jawaban yang benar, ya!</p>
+            <div class="visual-stage" id="visualStage" aria-label="Gambar soal"></div>
+            <div class="answer-grid" id="answerGrid" role="group" aria-label="Pilihan jawaban"></div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="end-card" id="endCard">
+            <div class="end-icon" aria-hidden="true">🏆</div>
+            <h2>Hebat sekali!</h2>
+            <p id="endMessage">Kamu sudah menyelesaikan semua soal.</p>
+            <button class="primary-button" id="againButton" type="button">Main lagi <span aria-hidden="true">↻</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <p class="footer-note">PintarYuk! · Belajar sedikit demi sedikit, jadi makin hebat ✨</p>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" role="presentation">
+    <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading">
+        <div><h2 id="settingsTitle">Pengaturan guru</h2><p>Atur permainan untuk kelas hari ini.</p></div>
+        <button class="close-button" id="closeSettings" type="button" aria-label="Tutup pengaturan">×</button>
+      </div>
+      <div class="field">
+        <label for="gameSelect">Permainan</label>
+        <select id="gameSelect">
+          <option value="letters">Huruf &amp; Kata</option>
+          <option value="math">Ayo Berhitung</option>
+          <option value="shapes">Bentuk &amp; Pola</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="difficultySelect">Tingkat kesulitan</label>
+        <select id="difficultySelect">
+          <option value="easy">Mudah — angka sampai 10, huruf</option>
+          <option value="challenge">Tantangan — angka sampai 20, suku kata</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="questionCount">Jumlah soal</label>
+        <select id="questionCount">
+          <option value="5">5 soal · sesi singkat</option>
+          <option value="6">6 soal</option>
+          <option value="7">7 soal</option>
+          <option value="8">8 soal · sesi lengkap</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-copy"><strong>Efek suara</strong><span>Suara ceria saat jawaban benar</span></div>
+        <label class="switch" aria-label="Efek suara">
+          <input id="soundToggle" type="checkbox" checked>
+          <span class="switch-track"></span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="reset-button" id="resetButton" type="button">Reset sesi</button>
+        <button class="primary-button" id="applySettings" type="button">Simpan pengaturan</button>
+      </div>
+    </section>
+  </div>
+  <div class="sr-only" id="announcement" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const games = {
+        letters: { name: "Huruf & Kata", prompt: "Benda ini diawali huruf apa?", sub: "Lihat gambarnya, lalu pilih jawabannya." },
+        math: { name: "Ayo Berhitung", prompt: "Ada berapa semuanya?", sub: "Hitung benda-bendanya, ya!" },
+        shapes: { name: "Bentuk & Pola", prompt: "Apa yang cocok untuk melanjutkan pola?", sub: "Perhatikan bentuk dan warnanya." }
+      };
+      const letterItems = [
+        { emoji: "🍉", word: "Semangka", letter: "S", syllable: "SE" },
+        { emoji: "🐱", word: "Kucing", letter: "K", syllable: "KU" },
+        { emoji: "🍌", word: "Pisang", letter: "P", syllable: "PI" },
+        { emoji: "🐟", word: "Ikan", letter: "I", syllable: "I" },
+        { emoji: "🏠", word: "Rumah", letter: "R", syllable: "RU" },
+        { emoji: "🌸", word: "Bunga", letter: "B", syllable: "BU" },
+        { emoji: "🦋", word: "Kupu-kupu", letter: "K", syllable: "KU" },
+        { emoji: "🍊", word: "Jeruk", letter: "J", syllable: "JE" },
+        { emoji: "🐘", word: "Gajah", letter: "G", syllable: "GA" },
+        { emoji: "🚲", word: "Sepeda", letter: "S", syllable: "SE" }
+      ];
+      const shapes = [
+        { name: "lingkaran merah", shape: "●", color: "#ed6f70", value: "lingkaran merah" },
+        { name: "segitiga biru", shape: "▲", color: "#5b9be8", value: "segitiga biru" },
+        { name: "kotak kuning", shape: "■", color: "#efbd46", value: "kotak kuning" },
+        { name: "bintang hijau", shape: "★", color: "#48b78a", value: "bintang hijau" },
+        { name: "hati ungu", shape: "♥", color: "#9878d7", value: "hati ungu" }
+      ];
+      const patterns = [
+        { sequence: [0, 1, 0, 1], answer: 0 },
+        { sequence: [2, 2, 3, 2, 2], answer: 3 },
+        { sequence: [1, 2, 3, 1, 2], answer: 3 },
+        { sequence: [4, 0, 4, 0], answer: 4 },
+        { sequence: [3, 1, 3, 1], answer: 3 },
+        { sequence: [0, 2, 2, 0, 2], answer: 2 },
+        { sequence: [1, 3, 1, 3, 1], answer: 3 },
+        { sequence: [2, 0, 1, 2, 0], answer: 1 }
+      ];
+      const cheers = ["Hebat!", "Pintar sekali!", "Yeay, benar!", "Kamu jago!", "Bagus sekali!"];
+      const $ = (selector) => document.querySelector(selector);
+      const homeView = $("#homeView");
+      const gameView = $("#gameView");
+      const settingsModal = $("#settingsModal");
+      const answerGrid = $("#answerGrid");
+      const visualStage = $("#visualStage");
+      const feedback = $("#feedback");
+      const progressTrack = $(".progress-track");
+      const gameCards = Array.from(document.querySelectorAll(".game-card"));
+
+      let selectedGame = "letters";
+      let difficulty = "easy";
+      let questionCount = 5;
+      let questions = [];
+      let questionIndex = 0;
+      let score = 0;
+      let soundEnabled = true;
+      let locked = false;
+      let nextTimer = null;
+      let audioContext = null;
+
+      function shuffle(values) {
+        const result = values.slice();
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      }
+
+      function pickWrongChoices(correct, pool, count) {
+        const alternatives = shuffle(Array.from(new Set(pool.filter((item) => item !== correct))));
+        return shuffle([correct, ...alternatives.slice(0, count - 1)]);
+      }
+
+      function makeLetterQuestions() {
+        return shuffle(letterItems).slice(0, questionCount).map((item) => {
+          const answer = difficulty === "challenge" ? item.syllable : item.letter;
+          const pool = letterItems.map((entry) => difficulty === "challenge" ? entry.syllable : entry.letter);
+          const alphabet = difficulty === "challenge" ? ["BA", "CA", "DA", "KA", "LA", "MA", "NA", "SA", "TA"] : "ABCDEFGHJKLMNOPRSTUVW".split("");
+          const choices = pickWrongChoices(answer, pool.concat(alphabet), 3);
+          return { type: "letters", item, answer, choices };
+        });
+      }
+
+      function makeMathQuestions() {
+        const max = difficulty === "challenge" ? 20 : 10;
+        return Array.from({ length: questionCount }, () => {
+          const subtract = Math.random() > 0.52;
+          const a = subtract ? Math.floor(Math.random() * (max - 1)) + 2 : Math.floor(Math.random() * (max - 1)) + 1;
+          const b = subtract ? Math.floor(Math.random() * (a - 1)) + 1 : Math.floor(Math.random() * (max - a)) + 1;
+          const answer = subtract ? a - b : a + b;
+          return { type: "math", a, b, operator: subtract ? "−" : "+", answer, object: ["🍎", "⭐", "🐥", "🍓"][Math.floor(Math.random() * 4)], choices: pickWrongChoices(answer, Array.from({ length: max }, (_, index) => index + 1), 3) };
+        });
+      }
+
+      function makeShapeQuestions() {
+        return shuffle(patterns).slice(0, questionCount).map((pattern) => {
+          const choices = pickWrongChoices(pattern.answer, [0, 1, 2, 3, 4], 3);
+          return { type: "shapes", pattern, answer: pattern.answer, choices };
+        });
+      }
+
+      function makeQuestions() {
+        if (selectedGame === "letters") return makeLetterQuestions();
+        if (selectedGame === "math") return makeMathQuestions();
+        return makeShapeQuestions();
+      }
+
+      function updateHomeNote() {
+        $("#sessionNote").textContent = `${questionCount} soal · ${difficulty === "easy" ? "Mudah" : "Tantangan"} · Siap dimainkan di kelas`;
+      }
+
+      function playCheer() {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          audioContext = audioContext || new AudioCtx();
+          if (audioContext.state === "suspended") audioContext.resume();
+          const now = audioContext.currentTime;
+          [523.25, 659.25, 783.99].forEach((frequency, index) => {
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            oscillator.type = "sine";
+            oscillator.frequency.value = frequency;
+            gain.gain.setValueAtTime(0.0001, now + index * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.12, now + index * 0.09 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.09 + 0.19);
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+            oscillator.start(now + index * 0.09);
+            oscillator.stop(now + index * 0.09 + 0.2);
+          });
+        } catch (error) {
+          console.warn("Efek suara tidak dapat diputar.", error);
+        }
+      }
+
+      function renderVisual(question) {
+        if (question.type === "letters") {
+          visualStage.innerHTML = `<div><div class="picture-emoji" aria-hidden="true">${question.item.emoji}</div><div class="picture-word">${question.item.word}</div></div>`;
+          return;
+        }
+        if (question.type === "math") {
+          const firstGroup = Array.from({ length: question.a }, () => `<span class="count-icon" aria-hidden="true">${question.object}</span>`).join("");
+          const secondGroup = Array.from({ length: question.b }, () => `<span class="count-icon" aria-hidden="true">${question.object}</span>`).join("");
+          visualStage.innerHTML = `<div class="count-objects" aria-label="${question.a} benda ${question.operator === "+" ? "ditambah" : "dikurangi"} ${question.b} benda"><span class="count-objects">${firstGroup}</span><span class="math-symbol" aria-hidden="true">${question.operator}</span><span class="count-objects">${secondGroup}</span></div>`;
+          $("#questionPrompt").textContent = `${question.a} ${question.operator} ${question.b} = ?`;
+          $("#questionSub").textContent = "Hitung benda-bendanya, ya!";
+          return;
+        }
+        const sequenceHtml = question.pattern.sequence.map((shapeIndex) => {
+          const shape = shapes[shapeIndex];
+          return `<span aria-label="${shape.name}" style="color:${shape.color};font-size:clamp(34px,7vw,54px);line-height:1">${shape.shape}</span>`;
+        }).join('<span class="math-symbol" aria-hidden="true">·</span>');
+        visualStage.innerHTML = `<div class="count-objects">${sequenceHtml}<span class="math-symbol" aria-hidden="true">?</span></div>`;
+        $("#questionPrompt").textContent = games.shapes.prompt;
+        $("#questionSub").textContent = "Perhatikan bentuk dan warnanya.";
+      }
+
+      function choiceLabel(question, choice) {
+        if (question.type !== "shapes") return String(choice);
+        const shape = shapes[choice];
+        return `<span style="color:${shape.color};font-size:31px;vertical-align:-2px">${shape.shape}</span><span class="sr-only"> ${shape.name}</span>`;
+      }
+
+      function renderQuestion() {
+        const question = questions[questionIndex];
+        locked = false;
+        feedback.textContent = "";
+        feedback.className = "feedback";
+        $("#questionPrompt").textContent = games[selectedGame].prompt;
+        $("#questionSub").textContent = games[selectedGame].sub;
+        renderVisual(question);
+        answerGrid.innerHTML = "";
+        question.choices.forEach((choice) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "answer-button";
+          button.innerHTML = choiceLabel(question, choice);
+          button.setAttribute("aria-label", question.type === "shapes" ? shapes[choice].name : String(choice));
+          button.addEventListener("click", () => selectAnswer(button, choice, question));
+          answerGrid.appendChild(button);
+        });
+        $("#roundLabel").textContent = `Soal ${questionIndex + 1} dari ${questionCount}`;
+        $("#scoreLabel").textContent = `⭐ ${score} ${score === 1 ? "bintang" : "bintang"}`;
+        $("#progressFill").style.width = `${(questionIndex / questionCount) * 100}%`;
+        progressTrack.setAttribute("aria-valuemax", String(questionCount));
+        progressTrack.setAttribute("aria-valuenow", String(questionIndex));
+      }
+
+      function selectAnswer(button, choice, question) {
+        if (locked) return;
+        if (choice !== question.answer) {
+          button.classList.add("wrong");
+          feedback.textContent = "Belum tepat. Coba pilih yang lain, ya!";
+          feedback.classList.add("try-again");
+          $("#announcement").textContent = feedback.textContent;
+          return;
+        }
+        locked = true;
+        score++;
+        button.classList.add("correct");
+        Array.from(answerGrid.children).forEach((choiceButton) => { choiceButton.disabled = true; });
+        const cheer = cheers[Math.floor(Math.random() * cheers.length)];
+        feedback.textContent = `✨ ${cheer}`;
+        $("#announcement").textContent = cheer;
+        $("#scoreLabel").textContent = `⭐ ${score} bintang`;
+        playCheer();
+        nextTimer = window.setTimeout(() => {
+          questionIndex++;
+          if (questionIndex >= questionCount) finishGame();
+          else renderQuestion();
+        }, 950);
+      }
+
+      function startGame() {
+        if (nextTimer) window.clearTimeout(nextTimer);
+        questions = makeQuestions();
+        questionIndex = 0;
+        score = 0;
+        homeView.classList.add("hidden");
+        gameView.classList.add("active");
+        $("#playContent").classList.remove("hidden");
+        $("#endCard").classList.remove("visible");
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function finishGame() {
+        $("#progressFill").style.width = "100%";
+        progressTrack.setAttribute("aria-valuenow", String(questionCount));
+        $("#playContent").classList.add("hidden");
+        $("#endCard").classList.add("visible");
+        $("#endMessage").textContent = `Kamu menjawab ${score} dari ${questionCount} soal dengan benar. Terus semangat belajar!`;
+        $("#roundLabel").textContent = "Sesi selesai";
+        $("#scoreLabel").textContent = `⭐ ${score} bintang`;
+        $("#announcement").textContent = "Hebat sekali! Semua soal selesai.";
+      }
+
+      function selectGame(game) {
+        selectedGame = game;
+        gameCards.forEach((card) => {
+          const selected = card.dataset.game === game;
+          card.classList.toggle("selected", selected);
+          card.setAttribute("aria-pressed", String(selected));
+        });
+        $("#gameSelect").value = game;
+      }
+
+      function openSettings() {
+        $("#gameSelect").value = selectedGame;
+        $("#difficultySelect").value = difficulty;
+        $("#questionCount").value = String(questionCount);
+        $("#soundToggle").checked = soundEnabled;
+        settingsModal.classList.add("open");
+        $("#closeSettings").focus();
+      }
+
+      function closeSettings() {
+        settingsModal.classList.remove("open");
+        $("#settingsButton").focus();
+      }
+
+      gameCards.forEach((card) => card.addEventListener("click", () => selectGame(card.dataset.game)));
+      $("#startButton").addEventListener("click", startGame);
+      $("#againButton").addEventListener("click", startGame);
+      $("#homeButton").addEventListener("click", () => {
+        if (nextTimer) window.clearTimeout(nextTimer);
+        gameView.classList.remove("active");
+        homeView.classList.remove("hidden");
+      });
+      $("#settingsButton").addEventListener("click", openSettings);
+      $("#closeSettings").addEventListener("click", closeSettings);
+      $("#soundToggle").addEventListener("change", (event) => {
+        soundEnabled = event.target.checked;
+        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
+        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+      });
+      $("#soundButton").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        $("#soundToggle").checked = soundEnabled;
+        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
+        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+      });
+      $("#applySettings").addEventListener("click", () => {
+        selectGame($("#gameSelect").value);
+        difficulty = $("#difficultySelect").value;
+        questionCount = Number($("#questionCount").value);
+        soundEnabled = $("#soundToggle").checked;
+        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
+        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+        updateHomeNote();
+        if (gameView.classList.contains("active")) startGame();
+        closeSettings();
+      });
+      $("#resetButton").addEventListener("click", () => {
+        if (nextTimer) window.clearTimeout(nextTimer);
+        if (gameView.classList.contains("active")) {
+          startGame();
+        } else {
+          score = 0;
+          questions = [];
+          updateHomeNote();
+        }
+        closeSettings();
+      });
+      $("#fullscreenButton").addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch (error) {
+          console.error("Mode layar penuh tidak tersedia.", error);
+          $("#announcement").textContent = "Mode layar penuh tidak tersedia di perangkat ini.";
+        }
+      });
+      settingsModal.addEventListener("click", (event) => {
+        if (event.target === settingsModal) closeSettings();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && settingsModal.classList.contains("open")) closeSettings();
+      });
+
+      updateHomeNote();
+    })();
+  </script>
+</body>
+</html>
