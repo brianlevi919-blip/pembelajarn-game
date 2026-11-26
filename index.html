@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7ff">
-  <title>PintarYuk! — Main sambil belajar</title>
+  <meta name="description" content="Permainan belajar interaktif untuk siswa kelas 1 SD.">
+  <title>PintarYuk! — Misi belajar kelas 1</title>
   <style>
     :root {
       color-scheme: light;
@@ -106,11 +107,21 @@
     .prompt { margin: 0; text-align: center; font-size: clamp(20px, 3vw, 27px); letter-spacing: -.5px; }
     .prompt-sub { margin: 7px 0 0; color: var(--muted); text-align: center; font-size: 14px; }
     .visual-stage {
-      display: flex; min-height: 178px; align-items: center; justify-content: center; gap: 10px;
+      display: flex; min-height: 178px; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
       margin: 19px auto 21px; padding: 12px; border-radius: 21px; background: #f7f6ff;
     }
     .picture-emoji { font-size: clamp(70px, 12vw, 104px); line-height: 1; filter: drop-shadow(0 5px 0 rgba(80, 68, 160, .08)); }
     .picture-word { margin-top: 10px; color: #8d83c9; font-size: 13px; font-weight: 900; text-align: center; }
+    .listen-button {
+      display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 12px; padding: 0 15px; border: 1px solid #dedaf8; border-radius: 14px;
+      background: #fff; color: #6358bd; cursor: pointer; font-size: 14px; font-weight: 900;
+    }
+    .listen-button:hover { background: #f0eeff; }
+    .syllable-choice { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .syllable-piece { padding: 5px 9px; border-radius: 10px; background: #f0eeff; color: #6257c4; }
+    .odd-objects { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 13px; }
+    .odd-object { display: grid; width: 75px; height: 75px; place-items: center; border: 2px solid #fff; border-radius: 19px; background: #fff; box-shadow: 0 3px 9px #e1e1ef; font-size: 42px; }
     .count-objects { display: flex; max-width: 610px; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; }
     .count-icon { display: grid; width: 41px; height: 41px; place-items: center; border-radius: 12px; background: white; box-shadow: 0 2px 7px #dfe0ee; font-size: 24px; }
     .math-symbol { margin: 0 7px; color: #857ad4; font-size: 29px; font-weight: 900; }
@@ -221,7 +232,7 @@
           <div>
             <p class="eyebrow">Belajar jadi seru!</p>
             <h1>Siap jadi<br>anak pintar?</h1>
-            <p class="hero-copy">Pilih permainan, lalu kita belajar bersama. Yuk, kumpulkan bintang!</p>
+              <p class="hero-copy">Selesaikan misi bertahap, dengarkan petunjuk, dan kumpulkan bintang. Salah tidak apa-apa—coba lagi!</p>
           </div>
           <div class="hero-art" aria-hidden="true"><div class="art-circle">🦉</div></div>
         </div>
@@ -232,15 +243,15 @@
         <div class="game-grid" role="group" aria-label="Pilih permainan">
           <button class="game-card selected" type="button" data-game="letters" aria-pressed="true">
             <div class="game-card-top"><span class="game-icon" style="background:#fff0d6" aria-hidden="true">🍉</span><span class="game-tag">Bahasa</span></div>
-            <h3>Huruf &amp; Kata</h3><p>Kenali huruf awal dari nama benda.</p>
+            <h3>Suku Kata</h3><p>Dengarkan nama benda dan susun suku katanya.</p>
           </button>
           <button class="game-card" type="button" data-game="math" aria-pressed="false">
             <div class="game-card-top"><span class="game-icon" style="background:#e5f8ee" aria-hidden="true">🍎</span><span class="game-tag">Matematika</span></div>
-            <h3>Ayo Berhitung</h3><p>Tambah dan kurangi dengan bantuan benda.</p>
+            <h3>Angka &amp; Logika</h3><p>Hitung, lengkapi angka, dan bandingkan benda.</p>
           </button>
           <button class="game-card" type="button" data-game="shapes" aria-pressed="false">
             <div class="game-card-top"><span class="game-icon" style="background:#e9e7ff" aria-hidden="true">🔷</span><span class="game-tag">Bentuk &amp; Pola</span></div>
-            <h3>Bentuk &amp; Pola</h3><p>Temukan bentuk, warna, dan pola berikutnya.</p>
+            <h3>Pola &amp; Kelompok</h3><p>Lanjutkan pola dan cari benda yang berbeda.</p>
           </button>
         </div>
         <div class="start-row">
@@ -252,15 +263,15 @@
       <section class="main-view" id="gameView" aria-live="polite">
         <div class="game-topline">
           <button class="back-button" id="homeButton" type="button">← Pilih permainan</button>
-          <span class="round-label" id="roundLabel">Soal 1 dari 5</span>
+          <span class="round-label" id="roundLabel">Tahap 1 · Soal 1 dari 6</span>
           <span class="score-pill" id="scoreLabel">⭐ 0 bintang</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Kemajuan permainan" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <div class="progress-track" role="progressbar" aria-label="Kemajuan permainan" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
           <div class="progress-fill" id="progressFill"></div>
         </div>
         <div class="play-card">
           <div class="play-content" id="playContent">
-            <h2 class="prompt" id="questionPrompt">Benda ini diawali huruf apa?</h2>
+            <h2 class="prompt" id="questionPrompt">Susun suku kata menjadi nama benda.</h2>
             <p class="prompt-sub" id="questionSub">Pilih jawaban yang benar, ya!</p>
             <div class="visual-stage" id="visualStage" aria-label="Gambar soal"></div>
             <div class="answer-grid" id="answerGrid" role="group" aria-label="Pilihan jawaban"></div>
@@ -287,22 +298,22 @@
       <div class="field">
         <label for="gameSelect">Permainan</label>
         <select id="gameSelect">
-          <option value="letters">Huruf &amp; Kata</option>
-          <option value="math">Ayo Berhitung</option>
-          <option value="shapes">Bentuk &amp; Pola</option>
+          <option value="letters">Susun suku kata</option>
+          <option value="math">Angka &amp; logika</option>
+          <option value="shapes">Pola &amp; kelompok</option>
         </select>
       </div>
       <div class="field">
         <label for="difficultySelect">Tingkat kesulitan</label>
         <select id="difficultySelect">
-          <option value="easy">Mudah — angka sampai 10, huruf</option>
-          <option value="challenge">Tantangan — angka sampai 20, suku kata</option>
+          <option value="easy">Santai — petunjuk lebih mudah</option>
+          <option value="medium">Berani mencoba — tantangan sedang</option>
+          <option value="challenge">Hebat — tantangan angka sampai 20</option>
         </select>
       </div>
       <div class="field">
         <label for="questionCount">Jumlah soal</label>
         <select id="questionCount">
-          <option value="5">5 soal · sesi singkat</option>
           <option value="6">6 soal</option>
           <option value="7">7 soal</option>
           <option value="8">8 soal · sesi lengkap</option>
@@ -328,21 +339,21 @@
       "use strict";
 
       const games = {
-        letters: { name: "Huruf & Kata", prompt: "Benda ini diawali huruf apa?", sub: "Lihat gambarnya, lalu pilih jawabannya." },
-        math: { name: "Ayo Berhitung", prompt: "Ada berapa semuanya?", sub: "Hitung benda-bendanya, ya!" },
-        shapes: { name: "Bentuk & Pola", prompt: "Apa yang cocok untuk melanjutkan pola?", sub: "Perhatikan bentuk dan warnanya." }
+        letters: { name: "Suku Kata", prompt: "Susun suku kata menjadi nama benda.", sub: "Lihat gambarnya dan dengarkan petunjuknya." },
+        math: { name: "Angka & Logika", prompt: "Ayo pecahkan soal angka!", sub: "Gunakan benda-benda untuk membantu berhitung." },
+        shapes: { name: "Pola & Kelompok", prompt: "Amati bentuk dan benda-bendanya.", sub: "Cari pola atau benda yang berbeda." }
       };
       const letterItems = [
-        { emoji: "🍉", word: "Semangka", letter: "S", syllable: "SE" },
-        { emoji: "🐱", word: "Kucing", letter: "K", syllable: "KU" },
-        { emoji: "🍌", word: "Pisang", letter: "P", syllable: "PI" },
-        { emoji: "🐟", word: "Ikan", letter: "I", syllable: "I" },
-        { emoji: "🏠", word: "Rumah", letter: "R", syllable: "RU" },
-        { emoji: "🌸", word: "Bunga", letter: "B", syllable: "BU" },
-        { emoji: "🦋", word: "Kupu-kupu", letter: "K", syllable: "KU" },
-        { emoji: "🍊", word: "Jeruk", letter: "J", syllable: "JE" },
-        { emoji: "🐘", word: "Gajah", letter: "G", syllable: "GA" },
-        { emoji: "🚲", word: "Sepeda", letter: "S", syllable: "SE" }
+        { emoji: "👕", word: "baju", syllables: ["BA", "JU"] },
+        { emoji: "⚽", word: "bola", syllables: ["BO", "LA"] },
+        { emoji: "📚", word: "buku", syllables: ["BU", "KU"] },
+        { emoji: "🐄", word: "sapi", syllables: ["SA", "PI"] },
+        { emoji: "👒", word: "topi", syllables: ["TO", "PI"] },
+        { emoji: "🪑", word: "meja", syllables: ["ME", "JA"] },
+        { emoji: "🍞", word: "roti", syllables: ["RO", "TI"] },
+        { emoji: "🥛", word: "susu", syllables: ["SU", "SU"] },
+        { emoji: "🐴", word: "kuda", syllables: ["KU", "DA"] },
+        { emoji: "👁️", word: "mata", syllables: ["MA", "TA"] }
       ];
       const shapes = [
         { name: "lingkaran merah", shape: "●", color: "#ed6f70", value: "lingkaran merah" },
@@ -361,6 +372,12 @@
         { sequence: [1, 3, 1, 3, 1], answer: 3 },
         { sequence: [2, 0, 1, 2, 0], answer: 1 }
       ];
+      const oddOneOutSets = [
+        { items: [{ emoji: "🍎", label: "apel" }, { emoji: "🍐", label: "pir" }, { emoji: "🍌", label: "pisang" }, { emoji: "🚗", label: "mobil" }], answer: "🚗", explanation: "Tiga benda adalah buah. Mobil bukan buah." },
+        { items: [{ emoji: "🐶", label: "anjing" }, { emoji: "🐱", label: "kucing" }, { emoji: "🐟", label: "ikan" }, { emoji: "🪑", label: "kursi" }], answer: "🪑", explanation: "Tiga benda adalah hewan. Kursi bukan hewan." },
+        { items: [{ emoji: "✏️", label: "pensil" }, { emoji: "📚", label: "buku" }, { emoji: "🎒", label: "tas sekolah" }, { emoji: "🍓", label: "stroberi" }], answer: "🍓", explanation: "Tiga benda dipakai untuk belajar. Stroberi bukan alat sekolah." },
+        { items: [{ emoji: "🧦", label: "kaus kaki" }, { emoji: "👟", label: "sepatu" }, { emoji: "👕", label: "baju" }, { emoji: "🌼", label: "bunga" }], answer: "🌼", explanation: "Tiga benda adalah pakaian. Bunga bukan pakaian." }
+      ];
       const cheers = ["Hebat!", "Pintar sekali!", "Yeay, benar!", "Kamu jago!", "Bagus sekali!"];
       const $ = (selector) => document.querySelector(selector);
       const homeView = $("#homeView");
@@ -373,8 +390,8 @@
       const gameCards = Array.from(document.querySelectorAll(".game-card"));
 
       let selectedGame = "letters";
-      let difficulty = "easy";
-      let questionCount = 5;
+      let difficulty = "medium";
+      let questionCount = 6;
       let questions = [];
       let questionIndex = 0;
       let score = 0;
@@ -382,6 +399,8 @@
       let locked = false;
       let nextTimer = null;
       let audioContext = null;
+      let effectOutput = null;
+      const activeEffectSources = new Set();
 
       function shuffle(values) {
         const result = values.slice();
@@ -398,30 +417,68 @@
       }
 
       function makeLetterQuestions() {
-        return shuffle(letterItems).slice(0, questionCount).map((item) => {
-          const answer = difficulty === "challenge" ? item.syllable : item.letter;
-          const pool = letterItems.map((entry) => difficulty === "challenge" ? entry.syllable : entry.letter);
-          const alphabet = difficulty === "challenge" ? ["BA", "CA", "DA", "KA", "LA", "MA", "NA", "SA", "TA"] : "ABCDEFGHJKLMNOPRSTUVW".split("");
-          const choices = pickWrongChoices(answer, pool.concat(alphabet), 3);
-          return { type: "letters", item, answer, choices };
+        const items = shuffle(letterItems).slice(0, questionCount);
+        const syllablePairs = letterItems.map((entry) => entry.syllables.join(" + "));
+        letterItems.forEach((entry) => syllablePairs.push(entry.syllables.slice().reverse().join(" + ")));
+        return items.map((item, index) => {
+          const stage = Math.min(3, Math.floor(index / (questionCount / 3)) + 1);
+          if (stage === 1) {
+            const answer = item.syllables[1];
+            const pool = letterItems.map((entry) => entry.syllables[1]);
+            return { type: "letters", kind: "missing", item, answer, choices: pickWrongChoices(answer, pool, 3), stage };
+          }
+          const answer = item.syllables.join(" + ");
+          return { type: "letters", kind: "assemble", item, answer, choices: pickWrongChoices(answer, syllablePairs, 3), stage };
         });
       }
 
       function makeMathQuestions() {
-        const max = difficulty === "challenge" ? 20 : 10;
-        return Array.from({ length: questionCount }, () => {
-          const subtract = Math.random() > 0.52;
-          const a = subtract ? Math.floor(Math.random() * (max - 1)) + 2 : Math.floor(Math.random() * (max - 1)) + 1;
-          const b = subtract ? Math.floor(Math.random() * (a - 1)) + 1 : Math.floor(Math.random() * (max - a)) + 1;
-          const answer = subtract ? a - b : a + b;
-          return { type: "math", a, b, operator: subtract ? "−" : "+", answer, object: ["🍎", "⭐", "🐥", "🍓"][Math.floor(Math.random() * 4)], choices: pickWrongChoices(answer, Array.from({ length: max }, (_, index) => index + 1), 3) };
+        const maximum = difficulty === "challenge" ? 20 : difficulty === "medium" ? 15 : 10;
+        const objects = ["🍎", "⭐", "🐥", "🍓"];
+        return Array.from({ length: questionCount }, (_, index) => {
+          const stage = Math.min(3, Math.floor(index / (questionCount / 3)) + 1);
+          const object = objects[Math.floor(Math.random() * objects.length)];
+          if (stage === 1) {
+            const subtract = Math.random() > 0.5;
+            const a = subtract ? randomInt(3, 10) : randomInt(1, 6);
+            const b = subtract ? randomInt(1, a - 1) : randomInt(1, Math.min(5, maximum - a));
+            const answer = subtract ? a - b : a + b;
+            return { type: "math", kind: "count", a, b, operator: subtract ? "−" : "+", answer, object, stage, choices: numericChoices(answer, maximum) };
+          }
+          if (stage === 2 && index % 2 === 0) {
+            const total = randomInt(7, maximum);
+            const known = randomInt(2, Math.min(8, total - 2));
+            const answer = total - known;
+            return { type: "math", kind: "missing", known, total, answer, object, stage, choices: numericChoices(answer, maximum) };
+          }
+          if (stage === 3 && index % 2 === 0) {
+            const a = randomInt(5, Math.min(maximum - 2, 12));
+            const b = randomInt(2, Math.min(5, maximum - a));
+            const c = randomInt(1, Math.min(4, a + b - 1));
+            const answer = a + b - c;
+            return { type: "math", kind: "twoStep", a, b, c, answer, object, stage, choices: numericChoices(answer, maximum) };
+          }
+          const compareLimit = Math.min(maximum, 16);
+          const left = randomInt(2, compareLimit);
+          let right = randomInt(2, compareLimit);
+          if (left === right) right = right === compareLimit ? right - 1 : right + 1;
+          return { type: "math", kind: "compare", left, right, answer: left >= right ? "left" : "right", object, stage, choices: ["left", "right"] };
         });
       }
 
       function makeShapeQuestions() {
-        return shuffle(patterns).slice(0, questionCount).map((pattern) => {
-          const choices = pickWrongChoices(pattern.answer, [0, 1, 2, 3, 4], 3);
-          return { type: "shapes", pattern, answer: pattern.answer, choices };
+        return Array.from({ length: questionCount }, (_, index) => {
+          const stage = Math.min(3, Math.floor(index / (questionCount / 3)) + 1);
+          if (stage === 3) {
+            const group = oddOneOutSets[Math.floor(Math.random() * oddOneOutSets.length)];
+            return { type: "shapes", kind: "odd", group, answer: group.answer, choices: shuffle(group.items.map((item) => item.emoji)), stage };
+          }
+          if (stage === 2 && index % 2 === 0) {
+            const object = ["🍎", "⭐", "🐥"][Math.floor(Math.random() * 3)];
+            return { type: "shapes", kind: "quantity", sequence: [1, 2, 3], object, answer: 4, choices: pickWrongChoices(4, [1, 2, 3, 4, 5, 6], 3), stage };
+          }
+          const pattern = patterns[Math.floor(Math.random() * patterns.length)];
+          return { type: "shapes", kind: "pattern", pattern, answer: pattern.answer, choices: pickWrongChoices(pattern.answer, [0, 1, 2, 3, 4], 3), stage };
         });
       }
 
@@ -431,8 +488,17 @@
         return makeShapeQuestions();
       }
 
+      function randomInt(minimum, maximum) {
+        return Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
+      }
+
+      function numericChoices(answer, maximum) {
+        return pickWrongChoices(answer, Array.from({ length: maximum + 1 }, (_, index) => index), 3);
+      }
+
       function updateHomeNote() {
-        $("#sessionNote").textContent = `${questionCount} soal · ${difficulty === "easy" ? "Mudah" : "Tantangan"} · Siap dimainkan di kelas`;
+        const levelName = { easy: "Santai", medium: "Berani mencoba", challenge: "Hebat" }[difficulty];
+        $("#sessionNote").textContent = `${questionCount} soal · ${levelName} · Tantangan naik bertahap`;
       }
 
       function playCheer() {
@@ -440,53 +506,187 @@
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
-          audioContext = audioContext || new AudioCtx();
-          if (audioContext.state === "suspended") audioContext.resume();
-          const now = audioContext.currentTime;
-          [523.25, 659.25, 783.99].forEach((frequency, index) => {
+          if (!audioContext) {
+            audioContext = new AudioCtx();
+            effectOutput = audioContext.createGain();
+            effectOutput.gain.value = 0.32;
+            effectOutput.connect(audioContext.destination);
+          }
+          if (audioContext.state === "suspended") {
+            audioContext.resume().catch((error) => console.warn("Audio tidak dapat diaktifkan.", error));
+          }
+          stopSoundEffect();
+          const now = audioContext.currentTime + 0.03;
+          [392, 493.88, 587.33].forEach((frequency, index) => {
             const oscillator = audioContext.createOscillator();
-            const gain = audioContext.createGain();
+            const envelope = audioContext.createGain();
+            const noteStart = now + index * 0.19;
             oscillator.type = "sine";
             oscillator.frequency.value = frequency;
-            gain.gain.setValueAtTime(0.0001, now + index * 0.09);
-            gain.gain.exponentialRampToValueAtTime(0.12, now + index * 0.09 + 0.025);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.09 + 0.19);
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
-            oscillator.start(now + index * 0.09);
-            oscillator.stop(now + index * 0.09 + 0.2);
+            envelope.gain.setValueAtTime(0.0001, noteStart);
+            envelope.gain.linearRampToValueAtTime(0.12, noteStart + 0.035);
+            envelope.gain.setValueAtTime(0.12, noteStart + 0.14);
+            envelope.gain.exponentialRampToValueAtTime(0.0001, noteStart + 0.27);
+            oscillator.connect(envelope);
+            envelope.connect(effectOutput);
+            const source = { oscillator, envelope };
+            activeEffectSources.add(source);
+            oscillator.addEventListener("ended", () => activeEffectSources.delete(source), { once: true });
+            oscillator.start(noteStart);
+            oscillator.stop(noteStart + 0.28);
           });
         } catch (error) {
           console.warn("Efek suara tidak dapat diputar.", error);
         }
       }
 
+      function stopSoundEffect() {
+        if (!audioContext || activeEffectSources.size === 0) return;
+        const now = audioContext.currentTime;
+        activeEffectSources.forEach(({ oscillator, envelope }) => {
+          if (typeof envelope.gain.cancelAndHoldAtTime === "function") {
+            envelope.gain.cancelAndHoldAtTime(now);
+          } else {
+            envelope.gain.cancelScheduledValues(now);
+            envelope.gain.setValueAtTime(Math.max(envelope.gain.value, 0.0001), now);
+          }
+          envelope.gain.linearRampToValueAtTime(0.0001, now + 0.02);
+          oscillator.stop(now + 0.025);
+        });
+      }
+
       function renderVisual(question) {
         if (question.type === "letters") {
-          visualStage.innerHTML = `<div><div class="picture-emoji" aria-hidden="true">${question.item.emoji}</div><div class="picture-word">${question.item.word}</div></div>`;
+          visualStage.innerHTML = `<div style="text-align:center"><div class="picture-emoji" aria-hidden="true">${question.item.emoji}</div><div class="picture-word">Dengarkan nama benda</div></div>`;
+          if (question.kind === "missing") {
+            $("#questionPrompt").textContent = `Lengkapi suku kata: ${question.item.syllables[0]} + ___`;
+            $("#questionSub").textContent = "Pilih potongan suku kata yang tepat.";
+          } else {
+            $("#questionPrompt").textContent = "Susun potongan suku kata menjadi nama benda.";
+            $("#questionSub").textContent = "Pilih susunan yang benar dari dua potongan.";
+          }
           return;
         }
         if (question.type === "math") {
-          const firstGroup = Array.from({ length: question.a }, () => `<span class="count-icon" aria-hidden="true">${question.object}</span>`).join("");
-          const secondGroup = Array.from({ length: question.b }, () => `<span class="count-icon" aria-hidden="true">${question.object}</span>`).join("");
-          visualStage.innerHTML = `<div class="count-objects" aria-label="${question.a} benda ${question.operator === "+" ? "ditambah" : "dikurangi"} ${question.b} benda"><span class="count-objects">${firstGroup}</span><span class="math-symbol" aria-hidden="true">${question.operator}</span><span class="count-objects">${secondGroup}</span></div>`;
-          $("#questionPrompt").textContent = `${question.a} ${question.operator} ${question.b} = ?`;
-          $("#questionSub").textContent = "Hitung benda-bendanya, ya!";
+          if (question.kind === "compare") {
+            visualStage.innerHTML = `<div class="count-objects"><div><div class="picture-word">Kelompok kiri</div>${objectGroup(question.left, question.object)}</div><span class="math-symbol" aria-hidden="true">VS</span><div><div class="picture-word">Kelompok kanan</div>${objectGroup(question.right, question.object)}</div></div>`;
+            $("#questionPrompt").textContent = "Kelompok mana yang lebih banyak?";
+            $("#questionSub").textContent = "Hitung benda di kiri dan kanan.";
+          } else if (question.kind === "missing") {
+            visualStage.innerHTML = `<div class="count-objects"><div><div class="picture-word">Yang sudah ada</div>${objectGroup(question.known, question.object)}</div><span class="math-symbol" aria-hidden="true">→</span><div><div class="picture-word">Jumlah semuanya</div>${objectGroup(question.total, question.object)}</div></div>`;
+            $("#questionPrompt").textContent = `${question.known} + ___ = ${question.total}`;
+            $("#questionSub").textContent = "Berapa benda lagi agar jumlahnya pas?";
+          } else if (question.kind === "twoStep") {
+            visualStage.innerHTML = `<div class="count-objects"><div>${objectGroup(question.a, question.object)}</div><span class="math-symbol" aria-hidden="true">+</span><div>${objectGroup(question.b, question.object)}</div><span class="math-symbol" aria-hidden="true">−</span><div>${objectGroup(question.c, question.object)}</div></div>`;
+            $("#questionPrompt").textContent = `${question.a} + ${question.b} − ${question.c} = ?`;
+            $("#questionSub").textContent = "Kerjakan satu langkah, lalu langkah berikutnya.";
+          } else {
+            visualStage.innerHTML = `<div class="count-objects"><div>${objectGroup(question.a, question.object)}</div><span class="math-symbol" aria-hidden="true">${question.operator}</span><div>${objectGroup(question.b, question.object)}</div></div>`;
+            $("#questionPrompt").textContent = `${question.a} ${question.operator} ${question.b} = ?`;
+            $("#questionSub").textContent = "Hitung benda-bendanya, ya!";
+          }
           return;
         }
-        const sequenceHtml = question.pattern.sequence.map((shapeIndex) => {
-          const shape = shapes[shapeIndex];
-          return `<span aria-label="${shape.name}" style="color:${shape.color};font-size:clamp(34px,7vw,54px);line-height:1">${shape.shape}</span>`;
-        }).join('<span class="math-symbol" aria-hidden="true">·</span>');
-        visualStage.innerHTML = `<div class="count-objects">${sequenceHtml}<span class="math-symbol" aria-hidden="true">?</span></div>`;
-        $("#questionPrompt").textContent = games.shapes.prompt;
-        $("#questionSub").textContent = "Perhatikan bentuk dan warnanya.";
+        if (question.kind === "odd") {
+          const itemsHtml = question.group.items.map((item) => `<span class="odd-object" role="img" aria-label="${item.label}">${item.emoji}</span>`).join("");
+          visualStage.innerHTML = `<div class="odd-objects">${itemsHtml}</div>`;
+          $("#questionPrompt").textContent = "Mana yang tidak termasuk kelompok?";
+          $("#questionSub").textContent = "Tiga benda punya kesamaan. Cari yang berbeda.";
+        } else if (question.kind === "quantity") {
+          const sequenceHtml = question.sequence.map((count) => `<div>${objectGroup(count, question.object)}</div>`).join('<span class="math-symbol" aria-hidden="true">→</span>');
+          visualStage.innerHTML = `<div class="count-objects">${sequenceHtml}<span class="math-symbol" aria-hidden="true">→ ?</span></div>`;
+          $("#questionPrompt").textContent = "Berapa benda pada kelompok berikutnya?";
+          $("#questionSub").textContent = "Perhatikan, jumlah benda bertambah satu.";
+        } else {
+          const sequenceHtml = question.pattern.sequence.map((shapeIndex) => {
+            const shape = shapes[shapeIndex];
+            return `<span aria-label="${shape.name}" style="color:${shape.color};font-size:clamp(34px,7vw,54px);line-height:1">${shape.shape}</span>`;
+          }).join('<span class="math-symbol" aria-hidden="true">·</span>');
+          visualStage.innerHTML = `<div class="count-objects">${sequenceHtml}<span class="math-symbol" aria-hidden="true">?</span></div>`;
+          $("#questionPrompt").textContent = "Bentuk apa yang melanjutkan pola?";
+          $("#questionSub").textContent = "Perhatikan urutan bentuk dan warnanya.";
+        }
+      }
+
+      function objectGroup(count, object) {
+        const icons = Array.from({ length: count }, () => `<span class="count-icon" aria-hidden="true">${object}</span>`).join("");
+        return `<div class="count-objects" aria-label="${count} benda">${icons}</div>`;
       }
 
       function choiceLabel(question, choice) {
-        if (question.type !== "shapes") return String(choice);
+        if (question.type === "letters") {
+          return question.kind === "missing"
+            ? `<span class="syllable-piece">${choice}</span>`
+            : `<span class="syllable-choice"><span class="syllable-piece">${choice.split(" + ")[0]}</span><span aria-hidden="true">+</span><span class="syllable-piece">${choice.split(" + ")[1]}</span></span>`;
+        }
+        if (question.type === "math") {
+          if (question.kind === "compare") return choice === "left" ? "Kiri lebih banyak" : "Kanan lebih banyak";
+          return String(choice);
+        }
+        if (question.kind === "quantity") return String(choice);
+        if (question.kind === "odd") {
+          const item = question.group.items.find((entry) => entry.emoji === choice);
+          return `${choice}<span class="sr-only"> ${item.label}</span>`;
+        }
         const shape = shapes[choice];
         return `<span style="color:${shape.color};font-size:31px;vertical-align:-2px">${shape.shape}</span><span class="sr-only"> ${shape.name}</span>`;
+      }
+
+      function choiceAriaLabel(question, choice) {
+        if (question.type === "math" && question.kind === "compare") return choice === "left" ? "Kelompok kiri lebih banyak" : "Kelompok kanan lebih banyak";
+        if (question.kind === "quantity") return String(choice);
+        if (question.type === "shapes" && question.kind === "odd") return question.group.items.find((item) => item.emoji === choice).label;
+        if (question.type === "shapes") return shapes[choice].name;
+        return String(choice).replace(" + ", " lalu ");
+      }
+
+      function speakPrompt() {
+        const question = questions[questionIndex];
+        const spokenText = question.type === "letters"
+          ? question.item.word
+          : question.type === "math" && question.kind === "missing"
+            ? `${question.known} ditambah berapa sama dengan ${question.total}?`
+            : question.type === "math" && question.kind === "compare"
+              ? `Kelompok kiri ada ${question.left} benda. Kelompok kanan ada ${question.right} benda. Mana yang lebih banyak?`
+              : question.type === "math" && question.kind === "twoStep"
+                ? `${question.a} ditambah ${question.b}, lalu dikurangi ${question.c}. Berapa hasilnya?`
+                : question.type === "math"
+                  ? `${question.a} ${question.operator === "+" ? "ditambah" : "dikurangi"} ${question.b}. Berapa hasilnya?`
+                  : question.type === "shapes" && question.kind === "odd"
+                    ? "Tiga benda satu kelompok. Mana benda yang berbeda?"
+                    : question.type === "shapes" && question.kind === "quantity"
+                      ? "Satu, dua, tiga. Berapa jumlah benda berikutnya?"
+                      : "Perhatikan pola bentuk dan warnanya. Bentuk apa yang melanjutkan pola?";
+        if (!soundEnabled) {
+          feedback.textContent = `Suara dimatikan oleh guru. Petunjuk: ${spokenText}`;
+          feedback.classList.add("try-again");
+          return;
+        }
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+          feedback.textContent = `Suara belum tersedia. Petunjuk: ${spokenText}`;
+          feedback.classList.add("try-again");
+          return;
+        }
+        const voice = window.speechSynthesis.getVoices().find((candidate) => /^id(?:-|_|$)/i.test(candidate.lang));
+        if (!voice) {
+          feedback.textContent = `Suara bahasa Indonesia belum tersedia. Petunjuk: ${spokenText}`;
+          feedback.classList.add("try-again");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(spokenText);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        utterance.rate = 0.78;
+        utterance.pitch = 1;
+        utterance.volume = 0.85;
+        utterance.onerror = () => {
+          if (soundEnabled) {
+            feedback.textContent = `Suara tidak dapat diputar. Petunjuk: ${spokenText}`;
+            feedback.classList.add("try-again");
+          }
+        };
+        window.speechSynthesis.speak(utterance);
       }
 
       function renderQuestion() {
@@ -497,17 +697,24 @@
         $("#questionPrompt").textContent = games[selectedGame].prompt;
         $("#questionSub").textContent = games[selectedGame].sub;
         renderVisual(question);
+        const listenButton = document.createElement("button");
+        listenButton.id = "listenButton";
+        listenButton.type = "button";
+        listenButton.className = "listen-button";
+        listenButton.textContent = "🔊 Dengarkan ulang";
+        listenButton.addEventListener("click", speakPrompt);
+        visualStage.appendChild(listenButton);
         answerGrid.innerHTML = "";
         question.choices.forEach((choice) => {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "answer-button";
           button.innerHTML = choiceLabel(question, choice);
-          button.setAttribute("aria-label", question.type === "shapes" ? shapes[choice].name : String(choice));
+          button.setAttribute("aria-label", choiceAriaLabel(question, choice));
           button.addEventListener("click", () => selectAnswer(button, choice, question));
           answerGrid.appendChild(button);
         });
-        $("#roundLabel").textContent = `Soal ${questionIndex + 1} dari ${questionCount}`;
+        $("#roundLabel").textContent = `Tahap ${question.stage} · Soal ${questionIndex + 1} dari ${questionCount}`;
         $("#scoreLabel").textContent = `⭐ ${score} ${score === 1 ? "bintang" : "bintang"}`;
         $("#progressFill").style.width = `${(questionIndex / questionCount) * 100}%`;
         progressTrack.setAttribute("aria-valuemax", String(questionCount));
@@ -518,7 +725,14 @@
         if (locked) return;
         if (choice !== question.answer) {
           button.classList.add("wrong");
-          feedback.textContent = "Belum tepat. Coba pilih yang lain, ya!";
+          const hint = question.type === "letters"
+            ? "Dengarkan lagi dan perhatikan potongan suku katanya."
+            : question.type === "math"
+              ? "Coba hitung pelan-pelan dengan benda-benda di gambar."
+              : question.kind === "odd"
+                ? "Perhatikan, tiga benda punya kesamaan. Coba cari lagi."
+                : "Perhatikan urutannya. Bentuk apa yang muncul lagi?";
+          feedback.textContent = `Belum tepat. ${hint}`;
           feedback.classList.add("try-again");
           $("#announcement").textContent = feedback.textContent;
           return;
@@ -528,8 +742,9 @@
         button.classList.add("correct");
         Array.from(answerGrid.children).forEach((choiceButton) => { choiceButton.disabled = true; });
         const cheer = cheers[Math.floor(Math.random() * cheers.length)];
-        feedback.textContent = `✨ ${cheer}`;
-        $("#announcement").textContent = cheer;
+        const explanation = question.kind === "odd" ? ` ${question.group.explanation}` : "";
+        feedback.textContent = `✨ ${cheer}${explanation}`;
+        $("#announcement").textContent = `${cheer}${explanation}`;
         $("#scoreLabel").textContent = `⭐ ${score} bintang`;
         playCheer();
         nextTimer = window.setTimeout(() => {
@@ -541,6 +756,8 @@
 
       function startGame() {
         if (nextTimer) window.clearTimeout(nextTimer);
+        stopSoundEffect();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         questions = makeQuestions();
         questionIndex = 0;
         score = 0;
@@ -587,6 +804,17 @@
         $("#settingsButton").focus();
       }
 
+      function updateSoundButton() {
+        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
+        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+        $("#soundButton").title = soundEnabled ? "Suara aktif" : "Suara mati";
+        $("#soundButton").setAttribute("aria-pressed", String(!soundEnabled));
+        if (!soundEnabled) {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          stopSoundEffect();
+        }
+      }
+
       gameCards.forEach((card) => card.addEventListener("click", () => selectGame(card.dataset.game)));
       $("#startButton").addEventListener("click", startGame);
       $("#againButton").addEventListener("click", startGame);
@@ -599,22 +827,19 @@
       $("#closeSettings").addEventListener("click", closeSettings);
       $("#soundToggle").addEventListener("change", (event) => {
         soundEnabled = event.target.checked;
-        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
-        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+        updateSoundButton();
       });
       $("#soundButton").addEventListener("click", () => {
         soundEnabled = !soundEnabled;
         $("#soundToggle").checked = soundEnabled;
-        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
-        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+        updateSoundButton();
       });
       $("#applySettings").addEventListener("click", () => {
         selectGame($("#gameSelect").value);
         difficulty = $("#difficultySelect").value;
         questionCount = Number($("#questionCount").value);
         soundEnabled = $("#soundToggle").checked;
-        $("#soundButton").textContent = soundEnabled ? "🔊" : "🔇";
-        $("#soundButton").setAttribute("aria-label", soundEnabled ? "Matikan suara" : "Nyalakan suara");
+        updateSoundButton();
         updateHomeNote();
         if (gameView.classList.contains("active")) startGame();
         closeSettings();
@@ -647,6 +872,7 @@
       });
 
       updateHomeNote();
+      updateSoundButton();
     })();
   </script>
 </body>
