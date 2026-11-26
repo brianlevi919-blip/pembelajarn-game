@@ -668,18 +668,13 @@
           return;
         }
         const voice = window.speechSynthesis.getVoices().find((candidate) => /^id(?:-|_|$)/i.test(candidate.lang));
-        if (!voice) {
-          feedback.textContent = `Suara bahasa Indonesia belum tersedia. Petunjuk: ${spokenText}`;
-          feedback.classList.add("try-again");
-          return;
-        }
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(spokenText);
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-        utterance.rate = 0.78;
+        if (voice) utterance.voice = voice;
+        utterance.lang = voice ? voice.lang : "id-ID";
+        utterance.rate = 0.88;
         utterance.pitch = 1;
-        utterance.volume = 0.85;
+        utterance.volume = 0.72;
         utterance.onerror = () => {
           if (soundEnabled) {
             feedback.textContent = `Suara tidak dapat diputar. Petunjuk: ${spokenText}`;
